@@ -6,5 +6,5 @@
 <details>
     <summary><b>03 User Guide</b></summary>
 
-[[Overview & reference|03-User-guide]]
+   * [[Overview & reference|03-User-guide]]
 </details>
