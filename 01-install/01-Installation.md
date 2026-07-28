@@ -1,1 +1,7 @@
-installation instruction
+# Installation
+
+## Prequisites
+
+## Cloning the repository
+
+## Compiling the library
