@@ -1,4 +1,11 @@
-some info copied from lucka's user guide. separated into dicts? more visual distinction and detailed descriptions?
+Here, the individual solver options and introduced and described. Below is a the reference index for all custom dictionaries, subdictionaries and boundary conditions introduced by this library.
+
+| Dictionary | Location | Description | Link |
+| :--- | :--- | :--- | :--- |
+| HFDIBDEMDict | `constant/` | Configures the interpolation and immersed boundary settings.  | [View](#HFDIBDEMDict) |
+| HFDIBRAS subdict | `constant/turbulenceProperties` | Configures the flow turbulence models used. | [View](#HFDIBRAS-in-turbulenceProperties)  |
+| HFDIBSchemes subdict | `system/fvSchemes` | Configures the discretization schemes used. | [View](#HFDIBSchemes-in-fvSchemes) |
+| HFDIB subdict | `system/fvSolution` | Configures the SIMPLE algorithm used by the solver.  | [View](#HFDIB-in-SIMPLE-in-fvSolution) |
 
 ## HFDIBDEMDict
 
@@ -108,3 +115,6 @@ some info copied from lucka's user guide. separated into dicts? more visual dist
 >> Possible values: {*setValue*, *switched*, *lambdaBased*}
 
 > **boundaryValue** - *required* > For surfaceType. Value defining the surface field based on the surface type
+
+## Utilities
+forceCoeffs, wallshearstress bla bla
