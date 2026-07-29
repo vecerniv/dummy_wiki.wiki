@@ -103,6 +103,40 @@ wallFunctions
 
 ## HFDIBRAS in turbulenceProperties
 
+```cpp
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  8
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      turbulenceProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+simulationType  HFDIBRAS;
+
+HFDIBRAS
+{
+    HFDIBRASModel       HFDIBKOmega;
+    turbulence          on;
+    printCoeffs         on;
+    disGSurfaceType     setValue;
+    disGBoundaryValue   1.0;
+    kSurfaceType        setValue;
+    kBoundaryValue      0.0;
+    tolKEqn             1e-8;
+}
+
+// ************************************************************************* //
+```
+
 **kSurfaceType** - *required* > Type of surface field used for turbulence kinetic energy
 > Possible values: {*setValue*, *switched*, *lambdaBased*}
 
@@ -117,6 +151,67 @@ wallFunctions
 > Possible values: {*true*, *false*}
 
 ## HFDIBSchemes in fvSchemes
+
+```
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  8
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+.
+.
+.
+
+gradSchemes
+{
+    .
+    .
+    .
+    grad(lambda)    pointCellsLeastSquares;
+}
+
+divSchemes
+{
+    .
+    .
+    .
+    div(((lambda*(1|A(U)))*f))  Gauss linear;
+}
+
+HFDIBSchemes
+{
+    outerSchemes
+    {
+        U               unifunctional quadratic;
+        k               switched quadratic logarithmic;
+    }
+
+    innerSchemes
+    {
+        U               cellPointFace;
+        nut             cellPointFace;
+        k               cellPointFace;
+        omega           cellPointFace;
+        epsilon         cellPointFace;
+    }
+}
+
+.
+.
+.
+```
 
 **outerSchemes** - *required* > Interpolation schemes for reconstruction of the surface value at the immerse boundary. Separate entry for each field consisting of two tokens
 > **U** - *required* > Scheme for velocity
