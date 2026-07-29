@@ -1,11 +1,17 @@
 Here, the individual solver options are introduced and described. Below is the reference index for all custom dictionaries, subdictionaries, and boundary conditions introduced by this library.
 
 | Dictionary | Location | Description | Link |
-| :--- | :--- | :--- | :--- |
+| :--------- | :------- | :---------- | :--- |
 | HFDIBDEMDict | `constant/` | Configures the interpolation and immersed boundary settings.  | [View](#HFDIBDEMDict) |
 | HFDIBRAS subdictionary | `constant/turbulenceProperties` | Configures the flow turbulence models used. | [View](#HFDIBRAS-in-turbulenceProperties)  |
 | HFDIBSchemes subdictionary | `system/fvSchemes` | Configures the discretization schemes used. | [View](#HFDIBSchemes-in-fvSchemes) |
 | HFDIB subsubdictionary | `system/fvSolution` | Configures the SIMPLE algorithm used by the solver.  | [View](#HFDIB-in-SIMPLE-in-fvSolution) |
+
+| Function | Description | Link |
+| :------- | :---------- | :--- |
+| calculateWallShearStress | Calculates the wall shear stress exerted on the immersed boundary. | [View](#calculateWallShearStress) |
+| calculateForceCoeffsLaminar | Calculates the aerodynamic force coefficients acting on the immersed boundary for laminar flow. | [View](#calculateForceCoeffs)  |
+| calculateForceCoeffs | Calculates the aerodynamic force coefficients acting on the immersed boundary for turbulent flow. | [View](#calculateForceCoeffs)  |
 
 ## HFDIBDEMDict
 
@@ -300,8 +306,68 @@ SIMPLE
 
 > **boundaryValue** - *required* > For surfaceType. Value defining the surface field based on the surface type
 
-<a name="Utilities"></a>
-The OpenHFDIB-RANS library also comes with several utility functions.
-
 ## calculateWallShearStress
-Placeholder so I can see what it looks like...
+This utility function calculates the wall shear stress exerted by the fluid on the immersed boundary.
+
+**Usage:**
+Run the utility from your case directory:
+```bash
+calculateWallShearStress
+```
+Alternatively, add the following line to your `Allrun` file:
+```bash
+runApplication calculateWallShearStress
+```
+
+**Output:**
+The results are written as a `tauw` file inside the respective time directories.
+
+## calculateForceCoeffs
+This utility function calcualte the force coefficients acting on the immersed boundary.
+
+Before running, ensure that your reference values are correctly defined in the `constant/HFDIBDEMDict` dictionary. Here is an example:
+```cpp
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  6
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      HFDIBDict;
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+.
+.
+.
+
+forceCoeffs
+{
+    rhoInf      1000.0;
+    dragDir     (1 0 0);
+    liftDir     (0 1 0);
+    magUInf     13.187;
+    ARef        0.004;
+}
+
+// ************************************************************************* //
+```
+
+**Usage:**
+For laminar flows:
+```bash
+calculateForceCoeffsLaminar
+```
+For turbulent flows:
+```bash
+calculateForceCoeffs
+```
+The calculated coefficients are written to the `log.calculateForceCoeffs` file.
