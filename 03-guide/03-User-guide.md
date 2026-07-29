@@ -211,6 +211,8 @@ HFDIBSchemes
 .
 .
 .
+
+// ************************************************************************* //
 ```
 
 **outerSchemes** - *required* > Interpolation schemes for reconstruction of the surface value at the immerse boundary. Separate entry for each field consisting of two tokens
@@ -230,6 +232,56 @@ HFDIBSchemes
 >> Possible values: native openfoam interpolationSchemes
 
 ## HFDIB in SIMPLE in fvSolution
+
+```
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  8
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+.
+.
+.
+
+SIMPLE
+{
+    nNonOrthogonalCorrectors 0;
+    consistent yes; //I changed this
+
+    residualControl
+    {
+        p           1e-5;
+    }
+
+    HFDIB
+    {
+        U
+        {
+              surfaceType     setValue;
+              boundaryValue   0.0;
+              tolEqn          1e-8;
+        }
+    }
+}
+
+.
+.
+.
+
+// ************************************************************************* //
+```
 
 **U** - *required if present* > Subdict used by simpleHFDIBRANSFoam
 > **surfaceType** - *required* > Type of surface field used for velocity
