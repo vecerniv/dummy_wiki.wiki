@@ -13,8 +13,20 @@ echo "$WM_PROJECT $WM_PROJECT_VERSION"
 
 Navigate to your folder of choice and run the git command:
 ```
-https://github.com/LucieKubickova/openHFDIBRANS.git
+git clone https://github.com/LucieKubickova/openHFDIBRANS.git
 ```
 The library source code should now be located in `./openHFDIBRANS`.
 
 ## Compiling the library
+To compile the library, make sure your OpenFOAM 8 installation is sourced:
+```
+echo "$WM_PROJECT $WM_PROJECT_VERSION"
+```
+Then, proceed into the source code folder:
+```
+cd openHFDIBRANS
+```
+and compile the library and solvers by running:
+```
+./Allwclean && ./Allwmake
+```
