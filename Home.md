@@ -11,4 +11,4 @@ OpenHFDIB-RANS requires [OpenFOAM 8](https://openfoam.org/release/8/) installed 
 L. Kubíčková and M. Isoz.: On Reynolds-Averaged Turbulence Modeling with Immersed Boundary Method. In Proceedings of Topical Problems of Fluid Mechanics 2023, Prague, 2023, Edited by David Šimurda and Tomáš Bodnár, pp. 104–111., DOI: https://doi.org/10.14311/TPFM.2023.015
 
 ## License
-have lucka specify the license, prob same as hfdib-dem, would be best to add it to repo aswell
+OpenHFDIB-RANS is licensed under the GNU General Public License v3 or later. See http://www.gnu.org/licenses/, for a description of the GNU General Public License terms under which you can copy the files.
