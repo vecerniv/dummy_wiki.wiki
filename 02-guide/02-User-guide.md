@@ -309,7 +309,7 @@ SIMPLE
 ## calculateWallShearStress
 This utility function calculates the wall shear stress exerted by the fluid on the immersed boundary.
 
-**Usage:**
+**Usage:**\
 Run the utility from your case directory:
 ```bash
 calculateWallShearStress
@@ -319,7 +319,7 @@ Alternatively, add the following line to your `Allrun` file:
 runApplication calculateWallShearStress
 ```
 
-**Output:**
+**Output:**\
 The results are written as a `tauw` file inside the respective time directories.
 
 ## calculateForceCoeffs
@@ -361,7 +361,7 @@ forceCoeffs
 // ************************************************************************* //
 ```
 
-**Usage:**
+**Usage:**\
 For laminar flows:
 ```bash
 calculateForceCoeffsLaminar
@@ -370,4 +370,12 @@ For turbulent flows:
 ```bash
 calculateForceCoeffs
 ```
+Alternatively, add the following line to your `Allrun` file:
+```bash
+runApplication calculateForceCoeffsLaminar
+# OR
+runApplication calculateForceCoeffs
+```
+
+**Output:**\
 The calculated coefficients are written to the `log.calculateForceCoeffs` file.
