@@ -11,7 +11,7 @@ source path/to/OpenFOAM-8/etc/bashrc
 echo "$WM_PROJECT $WM_PROJECT_VERSION"
 ```
 
-Navigate to your folder of choice and run command:
+Navigate to your folder of choice and run:
 ```bash
 git clone https://github.com/LucieKubickova/openHFDIBRANS.git
 ```
