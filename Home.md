@@ -1,4 +1,4 @@
-WIDE AND SHORT PIC HERE
+![An Ahmed body simulation showcase image](home_image.png)
 
 OpenHFDIB-RANS is an OpenFOAM solver based on the hybrid fictitious domain-immersed boundary (HFDIB) method, specifically extended for Reynolds-averaged simulations (RAS) with wall functions at the immersed boundaries.
 
