@@ -1,4 +1,4 @@
-Here, the individual solver options and introduced and described. Below is a the reference index for all custom dictionaries, subdictionaries and boundary conditions introduced by this library.
+Here, the individual solver options are introduced and described. Below is the reference index for all custom dictionaries, subdictionaries, and boundary conditions introduced by this library.
 
 | Dictionary | Location | Description | Link |
 | :--- | :--- | :--- | :--- |
@@ -66,34 +66,34 @@ wallFunctions
 **boundarySearch** - *optional* > Boundary cells found as face or vertex neighbors. Default face
 > Possible values: {*face*, *vertex*}
 
-**saveIntInfo** - *optional* > If to output info about interpolation. Default false
+**saveIntInfo** - *optional* > Whether to output info about interpolation. Default false
 > Possible values: {*true*, *false*}
 
-**excludeWalls** - *optional* > If to exclude cells adjacent to walls from boundary cells. Default false
+**excludeWalls** - *optional* > Whether to exclude cells adjacent to walls from boundary cells. Default false
 > Possible values: {*true*, *false*}
 
 **excludePatch** - *optional* > Selection of a patch name the cells of which are excluded from boundary cells. Default none
 
-**readSurfaceNormal** - *optional* > If to read surface normal field from file. Default false
+**readSurfaceNormal** - *optional* > Whether to read surface normal field from file. Default false
 > Possible values: {*true*, *false*}
 
-**averageYOrtho** - *optional* > If to average orthogonal distance over face neighbors. Default false
+**averageYOrtho** - *optional* > Whether to average orthogonal distance over face neighbors. Default false
 > Possible values: {*true*, *false*}
 
 **nAveragingYOrtho** - *optional* > For averageYOrtho. The number of averaging cycles. Default 1.0
 
-**averageVolume** - *optional* > If to use average volume in reconstruction of distance from lambda field. Default false
+**averageVolume** - *optional* > Whether to use average volume in reconstruction of distance from lambda field. Default false
 > Possible values: {*true*, *false*}
 
-**copyDisToInner** - *optional* > If to copy distance to boundary to inner cells. Default false
+**copyDisToInner** - *optional* > Whether to copy distance to boundary to inner cells. Default false
 > Possible values: {*true*, *false*}
 
-**scaleDisG** - *optional* > If to scale value of omega/epsilon and G in boundary cells. Default false
+**scaleDisG** - *optional* > Whether to scale value of omega/epsilon and G in boundary cells. Default false
 > Possible values: {*true*, *false*}
 
 **scaleCoeff** - *optional* > For scaleDisG. Value of the scaling coefficient. Default 1.0
 
-**useEffectiveDistance** - *optional* > If to yEff instead of yOrtho for yPlus calculation. Default true
+**useEffectiveDistance** - *optional* > Whether to yEff instead of yOrtho for yPlus calculation. Default true
 > Possible values: {*true*, *false*}
 
 **uTauType** - *optional* > Method to calculate friction velocity. Default freeStreamCell
@@ -145,9 +145,9 @@ HFDIBRAS
 **disGSurfaceType** - *required* > Type of surface field used for omega/epsilon and G
 > Possible values: {*setValue*, *switched*, *lambdaBased*}
 
-**disGBoundaryValue** - *requied* > Fot disGSurfaceType. Value defining the surface field based on the surface type
+**disGBoundaryValue** - *required* > For disGSurfaceType. Value defining the surface field based on the surface type
 
-**useKSource** - *optional* > If to use immersed boundary induced source term for k or matrix manipulation. Default true
+**useKSource** - *optional* > Whether to use immersed boundary induced source term for k or matrix manipulation. Default true
 > Possible values: {*true*, *false*}
 
 ## HFDIBSchemes in fvSchemes
@@ -215,7 +215,7 @@ HFDIBSchemes
 // ************************************************************************* //
 ```
 
-**outerSchemes** - *required* > Interpolation schemes for reconstruction of the surface value at the immerse boundary. Separate entry for each field consisting of two tokens
+**outerSchemes** - *required* > Interpolation schemes for reconstruction of the surface value at the immersed boundary. Separate entry for each field consisting of two tokens
 > **U** - *required* > Scheme for velocity
 >> Possible first tokens: {*outer*, *lambdaBased*, *switched*, *outerInner*, *inner*}
 >> Possible second tokens: {*constant*, *linear*, *quadratic*, *logarithmic*, *fixedGradient*, *zeroGradient*}. Two for *switched* and *outerInner*
@@ -289,7 +289,7 @@ SIMPLE
 
 > **boundaryValue** - *required* > For surfaceType. Value defining the surface field based on the surface type
 
-> **useNormSurface** - *optional* > If to correct surface field based on the surface normal. Default false.
+> **useNormSurface** - *optional* > Whether to correct surface field based on the surface normal. Default false.
 >> Possible values: {*true*, *false*}
 
 > **normalCorrectionLimit** - *optional* > Limiting value of lambda field for the correction of surface field by the surface normal. Default 0.5
