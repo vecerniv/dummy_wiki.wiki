@@ -1,7 +1,7 @@
 To install the OpenHFDIB-RANS library, you need to meet the prequisites. Then, the installation consists of two simple steps: the cloning and compiling the library.
 
-## Prequisitese
-* OpenFOAM 8 built or installed according to the [instructions](https://openfoam.org/download/8-source/)
+## Prequisites
+* OpenFOAM 8 built or installed according to the [OpenFOAM Foundation](https://openfoam.org/download/8-source/)
 * (Optional) ParaView to visualize OpenFoam fields
 
 ## Cloning the repository
@@ -30,3 +30,5 @@ and compile the library and solvers by running:
 ```
 ./Allwclean && ./Allwmake
 ```
+
+If you run into any problems, feel free to open an [issue](https://github.com/LucieKubickova/openHFDIBRANS/issues).
