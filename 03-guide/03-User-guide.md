@@ -152,7 +152,7 @@ HFDIBRAS
 
 ## HFDIBSchemes in fvSchemes
 
-```
+```cpp
 /*--------------------------------*- C++ -*----------------------------------*\
   =========                 |
   \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
@@ -233,7 +233,7 @@ HFDIBSchemes
 
 ## HFDIB in SIMPLE in fvSolution
 
-```
+```cpp
 /*--------------------------------*- C++ -*----------------------------------*\
   =========                 |
   \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
