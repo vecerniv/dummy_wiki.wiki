@@ -325,7 +325,8 @@ The results are written as a `tauw` file inside the respective time directories.
 ## calculateForceCoeffs
 This utility function calcualte the force coefficients acting on the immersed boundary.
 
-Before running, ensure that your reference values are correctly defined in the `constant/HFDIBDEMDict` dictionary. Here is an example:
+Before running, ensure that your reference values are correctly defined in the `constant/HFDIBDEMDict` dictionary.\
+Here is an example:
 ```cpp
 /*--------------------------------*- C++ -*----------------------------------*\
   =========                 |
