@@ -3,11 +3,48 @@ Here, the individual solver options and introduced and described. Below is a the
 | Dictionary | Location | Description | Link |
 | :--- | :--- | :--- | :--- |
 | HFDIBDEMDict | `constant/` | Configures the interpolation and immersed boundary settings.  | [View](#HFDIBDEMDict) |
-| HFDIBRAS subdict | `constant/turbulenceProperties` | Configures the flow turbulence models used. | [View](#HFDIBRAS-in-turbulenceProperties)  |
-| HFDIBSchemes subdict | `system/fvSchemes` | Configures the discretization schemes used. | [View](#HFDIBSchemes-in-fvSchemes) |
-| HFDIB subdict | `system/fvSolution` | Configures the SIMPLE algorithm used by the solver.  | [View](#HFDIB-in-SIMPLE-in-fvSolution) |
+| HFDIBRAS subdictionary | `constant/turbulenceProperties` | Configures the flow turbulence models used. | [View](#HFDIBRAS-in-turbulenceProperties)  |
+| HFDIBSchemes subdictionary | `system/fvSchemes` | Configures the discretization schemes used. | [View](#HFDIBSchemes-in-fvSchemes) |
+| HFDIB subsubdictionary | `system/fvSolution` | Configures the SIMPLE algorithm used by the solver.  | [View](#HFDIB-in-SIMPLE-in-fvSolution) |
 
 ## HFDIBDEMDict
+
+```cpp
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  8
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      HFDIBDict;
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+surfaceThreshold    1e-4;
+sdBasedLambda       true;
+interfaceSpan       1.0;
+saveIntInfo         true;
+scaleDisG           true;
+scaleCoeff          1.0;
+
+wallFunctions
+{
+    nut         nutkWallFunction;
+    k           kLowReWallFunction;
+    omega       omegaWallFunction;
+    epsilon     epsilonWallFunction;
+}
+
+// ************************************************************************* //
+```
 
 **surfaceThreshold** - *required* > Cutoff value for determining body presence in a cell (based on lambda fraction)
 
