@@ -300,8 +300,8 @@ SIMPLE
 
 > **boundaryValue** - *required* > For surfaceType. Value defining the surface field based on the surface type
 
-## Utilities
+<a name="Utilities"></a>
 The OpenHFDIB-RANS library also comes with several utility functions.
 
-### calculateWallShearStress
+## calculateWallShearStress
 Placeholder so I can see what it looks like...
