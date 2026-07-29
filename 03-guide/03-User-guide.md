@@ -179,7 +179,7 @@ gradSchemes
     .
     .
     .
-    grad(lambda)    pointCellsLeastSquares;
+    grad(lambda)        pointCellsLeastSquares;
 }
 
 divSchemes
@@ -258,7 +258,7 @@ FoamFile
 SIMPLE
 {
     nNonOrthogonalCorrectors 0;
-    consistent yes; //I changed this
+    consistent yes;
 
     residualControl
     {
@@ -301,4 +301,4 @@ SIMPLE
 > **boundaryValue** - *required* > For surfaceType. Value defining the surface field based on the surface type
 
 ## Utilities
-forceCoeffs, wallshearstress bla bla
+calculateForceCoeffs, calculateWallShearStress bla bla
