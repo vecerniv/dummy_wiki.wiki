@@ -11,7 +11,7 @@ Here, we showcase the features of the library on select tutorial cases included 
 
 This tutorial showcases the case setup for a simple 2D flow where the fluid separates after encountering a sudden backstep. The diagram above details the domain measurements and boundary labels.
 
-The blue area represents the $\lambda$ (lambda) field generated from an STL file. For detailed domain settings see `system/blockMeshDict`. For boundary conditions of every field see the `\0.org` folder and files therein.
+The blue area represents the $\lambda$ (lambda) field generated from an STL file. For detailed domain settings see `system/blockMeshDict`. For boundary conditions of every field see the `0.org/` folder and files therein.
 
 ### Important inputs
 Below is the summary of important dictionary entries introduced by OpenHFDIB-RANS.
