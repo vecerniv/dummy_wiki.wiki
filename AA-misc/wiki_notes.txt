@@ -1,0 +1,32 @@
+USER GUIDE
+
+to summarize: need to update options in tutorials or options in user guide
+
+-- HFDIBDEMDict:
+	- sdBasedLambda?
+
+-- HFDIBRAS:
+	- tolKEqn?
+	- add HFDIBRASModel options?
+
+-- HFDIBSchemes:
+	- outerSchemes: unifunctional? -> outer?
+
+-- HFDIB in fvSolution:
+	- tolEqn?
+
+-- calculateForceCoeffs:
+	- add option descriptions to user guide
+
+-- introduce the custom boundary condition and the need to set it up
+
+
+
+TUTORIALS
+
+-- nail down the structure
+
+-- prepare the case domain images, mby in freecad? or latex
+
+-- 3D case:
+	- decide if and what to include
