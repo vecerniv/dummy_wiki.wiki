@@ -9,11 +9,66 @@ Here, we showcase the features of the library on select tutorial cases included 
 ### Case description
 ![The backward-facing step domain diagram with measurements and boundaries](03-tutorials/bfs.png)
 
-This tutorials aims to showcase the case setup for a simple 2D flow, along with the use of some utilities and visualization in ParaView.
+This tutorial showcases the case setup for a simple 2D flow where the fluid separates after encountering a sudden backstep. The diagram above details the domain measurements and boundary labels.
 
-In this case, the flow separates after encountering a sudden backstep. The case domain is showns in the picture above, providing measurements and wall labels. For further domain settings see `system/blockMeshDict`. For boundary conditions of every field see the `\0.org` folder and files therein.
+The blue area represents the $\lambda$ (lambda) field generated from an STL file. For detailed domain settings see `system/blockMeshDict`. For boundary conditions of every field see the `\0.org` folder and files therein.
 
 ### Important inputs
+Below is the summary of important dictionary entries introduced by OpenHFDIB-RANS.
+
+**HFDIBDEMDict:**
+```cpp
+surfaceThreshold    1e-4;
+sdBasedLambda       true;
+interfaceSpan       1.0;
+saveIntInfo         false;
+
+wallFunctions
+{
+    nut		nutkWallFunction;
+    k       kLowReWallFunction;
+    omega   omegaWallFunction;
+    epsilon epsilonWallFunction;
+}
+```
+
+**turbulenceProperties:**
+```cpp
+simulationType  HFDIBRAS;
+
+HFDIBRAS
+{
+    HFDIBRASModel	    HFDIBKOmega;
+    turbulence          on;
+    printCoeffs         on;
+    disGSurfaceType     setValue;
+    disGBoundaryValue   1.0;
+    kSurfaceType        switched;
+    kBoundaryValue      1.0;
+}
+```
+
+**fvSchemes:**
+```cpp
+HFDIBSchemes
+{
+    outerSchemes
+    {
+        U               outer quadratic;
+        k               switched quadratic logarithmic;
+    }
+
+    innerSchemes
+    {
+        U               cellPointFace;
+        nut             cellPointFace;
+        k               cellPointFace;
+        omega           cellPointFace;
+        epsilon         cellPointFace;
+    }
+}
+```
+
 a table breaking down the important dictionaries, including the basic openfoam ones
 a word about pregenerated lambda field
 

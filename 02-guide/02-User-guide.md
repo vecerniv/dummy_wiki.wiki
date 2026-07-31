@@ -20,7 +20,7 @@ Here, the individual solver options are introduced and described. Below is the r
   =========                 |
   \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
    \\    /   O peration     | Website:  https://openfoam.org
-    \\  /    A nd           | Version:  8
+    \\  /    A nd           | Version:  6
      \\/     M anipulation  |
 \*---------------------------------------------------------------------------*/
 FoamFile
@@ -31,22 +31,21 @@ FoamFile
     location    "constant";
     object      HFDIBDict;
 }
-
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 surfaceThreshold    1e-4;
-sdBasedLambda       true;
+sdBasedLambda       false;
+stlName             cylinder;
 interfaceSpan       1.0;
-saveIntInfo         true;
-scaleDisG           true;
-scaleCoeff          1.0;
+saveIntInfo         false;
+surfAreaType        cutEdges;
 
 wallFunctions
 {
-    nut         nutkWallFunction;
-    k           kLowReWallFunction;
-    omega       omegaWallFunction;
-    epsilon     epsilonWallFunction;
+	nut		nutkWallFunction;
+	k		kLowReWallFunction;
+	omega	omegaWallFunction;
+	epsilon	epsilonWallFunction;
 }
 
 // ************************************************************************* //
@@ -128,16 +127,16 @@ FoamFile
 
 simulationType  HFDIBRAS;
 
+
 HFDIBRAS
 {
-    HFDIBRASModel       HFDIBKOmega;
+    HFDIBRASModel	    HFDIBKOmega;
     turbulence          on;
     printCoeffs         on;
     disGSurfaceType     setValue;
     disGBoundaryValue   1.0;
-    kSurfaceType        setValue;
-    kBoundaryValue      0.0;
-    tolKEqn             1e-8;
+    kSurfaceType        switched;
+    kBoundaryValue      1.0;
 }
 
 // ************************************************************************* //
@@ -200,7 +199,7 @@ HFDIBSchemes
 {
     outerSchemes
     {
-        U               unifunctional quadratic;
+        U               outer quadratic;
         k               switched quadratic logarithmic;
     }
 
@@ -277,7 +276,6 @@ SIMPLE
         {
               surfaceType     setValue;
               boundaryValue   0.0;
-              tolEqn          1e-8;
         }
     }
 }
