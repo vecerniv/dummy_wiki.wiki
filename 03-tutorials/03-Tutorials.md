@@ -9,7 +9,9 @@ Here, we showcase the features of the library on select tutorial cases included 
 ### Case description
 ![The backward-facing step domain diagram with measurements and boundaries](03-tutorials/bfs.png)
 
-a few words about why bfs and what's gonna be showcased
+This tutorials aims to showcase the case setup for a simple 2D flow, along with the use of some utilities and visualization in ParaView.
+
+In this case, the flow separates after encountering a sudden backstep. The case domain is showns in the picture above, providing measurements and wall labels. For further domain settings see `system/blockMeshDict`. For boundary conditions of every field see the `\0.org` folder and files therein.
 
 ### Important inputs
 a table breaking down the important dictionaries, including the basic openfoam ones
