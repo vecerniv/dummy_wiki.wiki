@@ -7,7 +7,7 @@ Here, we showcase the features of the library on select tutorial cases included 
 
 ## 2D flow over a backward-facing step
 ### Case description
-** domain picture here **
+![The backward-facing step domain diagram with measurements and boundaries](bfs.jpg)
 
 a few words about why bfs and what's gonna be showcased
 
