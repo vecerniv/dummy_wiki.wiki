@@ -142,15 +142,19 @@ HFDIBRAS
 // ************************************************************************* //
 ```
 
-**kSurfaceType** - *required* > Type of surface field used for turbulence kinetic energy
-> Possible values: {*setValue*, *switched*, *lambdaBased*}
-
-**kBoundaryValue** - *required* > For kSurfaceType. Value defining the surface field based on the surface type
+**HFDIBRASModel** - *required* > Turbuluence model used
+> Possible values: {HFDIBKOmega,HFDIBKOmegaSST, HFDIBKEpsilon, HFDIBRealizableKE}
 
 **disGSurfaceType** - *required* > Type of surface field used for omega/epsilon and G
 > Possible values: {*setValue*, *switched*, *lambdaBased*}
 
 **disGBoundaryValue** - *required* > For disGSurfaceType. Value defining the surface field based on the surface type
+
+**kSurfaceType** - *required* > Type of surface field used for turbulence kinetic energy
+> Possible values: {*setValue*, *switched*, *lambdaBased*}
+
+**kBoundaryValue** - *required* > For kSurfaceType. Value defining the surface field based on the surface type
+
 
 **useKSource** - *optional* > Whether to use immersed boundary induced source term for k or matrix manipulation. Default true
 > Possible values: {*true*, *false*}
@@ -220,6 +224,12 @@ HFDIBSchemes
 // ************************************************************************* //
 ```
 
+**grad(lambda)** - required > Gradient discretization scheme for the gradient of lambda.
+> Possible values: native OpenFOAM gradient schemes
+
+**div(((lambda\*(1|A(U)))\*f))** - required > Divergence scheme for the lambda term.
+> Possible values: native OpenFOAM divergence schemes. Gauss linear is highly recommended.
+
 **outerSchemes** - *required* > Interpolation schemes for reconstruction of the surface value at the immersed boundary. Separate entry for each field consisting of two tokens
 > **U** - *required* > Scheme for velocity
 >> Possible first tokens: {*outer*, *lambdaBased*, *switched*, *outerInner*, *inner*}\
@@ -234,7 +244,7 @@ HFDIBSchemes
 >> Possible second tokens: {*constant*, *linear*, *quadratic*, *logarithmic*, *fixedGradient*, *zeroGradient*}
 
 **innerSchemes** - *required* > Interpolation schemes for interpolating values from cell centers to points. Separate entry for each field
->> Possible values: native openfoam interpolationSchemes
+>> Possible values: native OpenFOAM interpolationSchemes
 
 ## HFDIB in SIMPLE in fvSolution
 
@@ -321,7 +331,7 @@ runApplication calculateWallShearStress
 The results are written as a `tauw` file inside the respective time directories.
 
 ## calculateForceCoeffs
-This utility function calcualte the force coefficients acting on the immersed boundary.
+This utility function calculates the force coefficients acting on the immersed boundary.
 
 Before running, ensure that your reference values are correctly defined in the `constant/HFDIBDEMDict` dictionary.\
 Here is an example:
@@ -351,14 +361,20 @@ FoamFile
 forceCoeffs
 {
     rhoInf      1000.0;
+    magUInf     13.187;
     dragDir     (1 0 0);
     liftDir     (0 1 0);
-    magUInf     13.187;
     ARef        0.004;
 }
 
 // ************************************************************************* //
 ```
+
+**rhoInf:** - *required* > Freestream fluid desity.
+**magUInf** - *required* > Freestream velocity magnitude.
+**dragDir** - *required* > Drag direction.
+**liftDir** - *required* > Lift direction.
+**ARef** - *required* > Reference area of the immersed body.
 
 **Usage:**\
 For laminar flows:
