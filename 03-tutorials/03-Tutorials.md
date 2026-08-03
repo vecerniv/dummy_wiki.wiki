@@ -72,14 +72,44 @@ HFDIBSchemes
 a table breaking down the important dictionaries, including the basic openfoam ones
 a word about pregenerated lambda field
 
-mby include dictionaries?
-
 ???include lambda generation in the library???
 
 ### Running the case
-Allrun breakdown, mention wall shear stress utility
+You can run the tutorial case by calling:
+```bash
+./Allrun
+```
+
+The `Allrun` script contains the following:
+```bash
+#!/bin/bash
+# Set OpenFOAM environment
+. $WM_PROJECT_DIR/bin/tools/RunFunctions
+
+# Clear old initial conditions
+rm -rf 0
+
+# Create base mesh
+runApplication blockMesh
+
+# Copy initial conditions
+mkdir -p 0
+cp -rf 0.org/* 0
+
+# Create files for postprocessing
+paraFoam -touch
+
+# Get the solver application
+application=`getApplication`
+
+# Run the application
+runApplication $application
+
+# Calculate the wall shear stress
+runApplication calculateWallShearStress
+```
 
 ### Post-processing
-some lambda magic in pv? might be unnecessary, but potentially good for new users and students
+some lambda showcase in pv?
 
 ## Some 3D and parallelization example
