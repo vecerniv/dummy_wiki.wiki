@@ -51,21 +51,21 @@ wallFunctions
 // ************************************************************************* //
 ```
 
-**surfaceThreshold** - *required* > Cutoff value for determining body presence in a cell (based on lambda fraction)
+**surfaceThreshold** - *required* > Cutoff value for determining body presence in a cell (based on lambda fraction).
 
-**interfaceSpan** - *required* > For signed distance based reconstruction of interface. Best results with 1.0
+**interfaceSpan** - *required* > For signed distance based reconstruction of interface. Best results with 1.0.
 
-**wallFunctions** - *required if not laminar* > Subdict with specified wall functions
-> **nut** - *required* > Wall function for nut
+**wallFunctions** - *required if not laminar* > Subdict with specified wall functions.
+> **nut** - *required* > Wall function for nut.
 >> Possible values: {*nutkWallFunction*}
 
-> **k** - *required* > Wall function for k
+> **k** - *required* > Wall function for k.
 >> Possible values: {*kLowReWallFunction*}
 
-> **omega** - *required* > Wall function for omega
+> **omega** - *required* > Wall function for omega.
 >> Possible values: {*omegaWallFunction*}
 
-> **epsilon** - *required* > Wall function for epsilon
+> **epsilon** - *required* > Wall function for epsilon.
 >> Possible values: {*epsilonWallFunction*}
 
 **stlName** - *optional* > Name of an STL file to read surface normals from.
@@ -76,7 +76,7 @@ wallFunctions
 > Default: *face*\
 > Possible values: {*face*, *vertex*}
 
-**saveIntInfo** - *optional* > Whether to output info about interpolation
+**saveIntInfo** - *optional* > Whether to output info about interpolation.
 > Default: *false*\
 > Possible values: {*true*, *false*}
 
@@ -163,15 +163,15 @@ HFDIBRAS
 **HFDIBRASModel** - *required* > Turbuluence model used.
 > Possible values: {*HFDIBKOmega*, *HFDIBKOmegaSST*, *HFDIBKEpsilon*, *HFDIBRealizableKE*}
 
-**disGSurfaceType** - *required* > Type of surface field used for omega/epsilon and G
+**disGSurfaceType** - *required* > Type of surface field used for omega/epsilon and G.
 > Possible values: {*setValue*, *switched*, *lambdaBased*}
 
-**disGBoundaryValue** - *required* > For disGSurfaceType. Value defining the surface field based on the surface type
+**disGBoundaryValue** - *required* > For disGSurfaceType. Value defining the surface field based on the surface type.
 
-**kSurfaceType** - *required* > Type of surface field used for turbulence kinetic energy
+**kSurfaceType** - *required* > Type of surface field used for turbulence kinetic energy.
 > Possible values: {*setValue*, *switched*, *lambdaBased*}
 
-**kBoundaryValue** - *required* > For kSurfaceType. Value defining the surface field based on the surface type
+**kBoundaryValue** - *required* > For kSurfaceType. Value defining the surface field based on the surface type.
 
 **useKSource** - *optional* > Whether to use immersed boundary induced source term for k or matrix manipulation.
 > Default: *true*\
@@ -248,20 +248,20 @@ HFDIBSchemes
 **div(((lambda\*(1|A(U)))\*f))** - *required* > Divergence scheme for the lambda term.
 > Possible values: native OpenFOAM divergence schemes - Gauss linear is highly recommended
 
-**outerSchemes** - *required* > Interpolation schemes for reconstruction of the surface value at the immersed boundary. Separate entry for each field consisting of two tokens
-> **U** - *required* > Scheme for velocity
+**outerSchemes** - *required* > Interpolation schemes for reconstruction of the surface value at the immersed boundary. Separate entry for each field consisting of two tokens.
+> **U** - *required* > Scheme for velocity.
 >> Possible first tokens: {*outer*, *lambdaBased*, *switched*, *outerInner*, *inner*}\
 >> Possible second tokens: {*constant*, *linear*, *quadratic*, *logarithmic*, *fixedGradient*, *zeroGradient*}. Two for *switched* and *outerInner*
 
-> **k** - *required if present* > Schemes for turbulence kinetic energy
+> **k** - *required if present* > Schemes for turbulence kinetic energy.
 >> Possible first tokens: {*outer*, *switched*, *outerInner*, *inner*}\
 >> Possible second tokens: {*constant*, *linear*, *quadratic*, *logarithmic*, *fixedGradient*, *zeroGradient*}. Two for *switched* and *outerInner*
 
-> **T** - *required if present* > Schemes for scalar T
+> **T** - *required if present* > Schemes for scalar T.
 >> Possible first tokens: {*outer*}\
 >> Possible second tokens: {*constant*, *linear*, *quadratic*, *logarithmic*, *fixedGradient*, *zeroGradient*}
 
-**innerSchemes** - *required* > Interpolation schemes for interpolating values from cell centers to points. Separate entry for each field
+**innerSchemes** - *required* > Interpolation schemes for interpolating values from cell centers to points. Separate entry for each field.
 >> Possible values: native OpenFOAM interpolationSchemes
 
 ## HFDIB in SIMPLE in fvSolution
@@ -315,11 +315,11 @@ SIMPLE
 // ************************************************************************* //
 ```
 
-**U** - *required if present* > Subdict used by simpleHFDIBRANSFoam
-> **surfaceType** - *required* > Type of surface field used for velocity
+**U** - *required if present* > Subdict used by simpleHFDIBRANSFoam.
+> **surfaceType** - *required* > Type of surface field used for velocity.
 >> Possible values: {*setValue*, *switched*, *lambdaBased*}
 
-> **boundaryValue** - *required* > For surfaceType. Value defining the surface field based on the surface type
+> **boundaryValue** - *required* > For surfaceType. Value defining the surface field based on the surface type.
 
 > **useNormSurface** - *optional* > Whether to correct surface field based on the surface normal.
 >> Default: *false*\
@@ -328,11 +328,11 @@ SIMPLE
 > **normalCorrectionLimit** - *optional* > Limiting value of lambda field for the correction of surface field by the surface normal.
 >> Default: *0.5*
 
-**T** - *required if present* > Subdict used by scalarHFDIBTransportFoam
-> **surfaceType** - *required* > Type of surface field used for scalar T
+**T** - *required if present* > Subdict used by scalarHFDIBTransportFoam.
+> **surfaceType** - *required* > Type of surface field used for scalar T.
 >> Possible values: {*setValue*, *switched*, *lambdaBased*}
 
-> **boundaryValue** - *required* > For surfaceType. Value defining the surface field based on the surface type
+> **boundaryValue** - *required* > For surfaceType. Value defining the surface field based on the surface type.
 
 ## calculateWallShearStress
 This utility function calculates the wall shear stress exerted by the fluid on the immersed boundary.
