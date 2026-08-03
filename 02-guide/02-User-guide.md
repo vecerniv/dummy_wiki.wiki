@@ -371,9 +371,13 @@ forceCoeffs
 ```
 
 **rhoInf:** - *required* > Freestream fluid desity.
+
 **magUInf** - *required* > Freestream velocity magnitude.
+
 **dragDir** - *required* > Drag direction.
+
 **liftDir** - *required* > Lift direction.
+
 **ARef** - *required* > Reference area of the immersed body.
 
 **Usage:**\
