@@ -68,43 +68,61 @@ wallFunctions
 > **epsilon** - *required* > Wall function for epsilon
 >> Possible values: {*epsilonWallFunction*}
 
-**boundarySearch** - *optional* > Boundary cells found as face or vertex neighbors. Default face
+**stlName** - *optional* > Name of an STL file to read surface normals from.
+
+**surfAreaType** - *required if stlName* > ???????
+
+**boundarySearch** - *optional* > Boundary cells found as face or vertex neighbors.
+> Default: *face*\
 > Possible values: {*face*, *vertex*}
 
-**saveIntInfo** - *optional* > Whether to output info about interpolation. Default false
+**saveIntInfo** - *optional* > Whether to output info about interpolation
+> Default: *false*\
 > Possible values: {*true*, *false*}
 
-**excludeWalls** - *optional* > Whether to exclude cells adjacent to walls from boundary cells. Default false
+**excludeWalls** - *optional* > Whether to exclude cells adjacent to walls from boundary cells.
+> Default: *false*\
 > Possible values: {*true*, *false*}
 
-**excludePatch** - *optional* > Selection of a patch name the cells of which are excluded from boundary cells. Default none
+**excludePatch** - *optional* > Selection of a patch name the cells of which are excluded from boundary cells.
+> Default: *none*
 
-**readSurfaceNormal** - *optional* > Whether to read surface normal field from file. Default false
+**readSurfaceNormal** - *optional* > Whether to read surface normal field from file.
+> Default: *false*\
 > Possible values: {*true*, *false*}
 
-**averageYOrtho** - *optional* > Whether to average orthogonal distance over face neighbors. Default false
+**averageYOrtho** - *optional* > Whether to average orthogonal distance over face neighbors.
+> Default: *false*\
 > Possible values: {*true*, *false*}
 
-**nAveragingYOrtho** - *optional* > For averageYOrtho. The number of averaging cycles. Default 1.0
+**nAveragingYOrtho** - *optional* > For averageYOrtho. The number of averaging cycles.
+> Default: *1.0*
 
-**averageVolume** - *optional* > Whether to use average volume in reconstruction of distance from lambda field. Default false
+**averageVolume** - *optional* > Whether to use average volume in reconstruction of distance from lambda field.
+> Default: *false*\
 > Possible values: {*true*, *false*}
 
-**copyDisToInner** - *optional* > Whether to copy distance to boundary to inner cells. Default false
+**copyDisToInner** - *optional* > Whether to copy distance to boundary to inner cells.
+> Default: *false*\
 > Possible values: {*true*, *false*}
 
-**scaleDisG** - *optional* > Whether to scale value of omega/epsilon and G in boundary cells. Default false
+**scaleDisG** - *optional* > Whether to scale value of omega/epsilon and G in boundary cells.
+> Default: *false*\
 > Possible values: {*true*, *false*}
 
-**scaleCoeff** - *optional* > For scaleDisG. Value of the scaling coefficient. Default 1.0
+**scaleCoeff** - *optional* > For scaleDisG. Value of the scaling coefficient.
+> Default: *1.0*
 
-**useEffectiveDistance** - *optional* > Whether to yEff instead of yOrtho for yPlus calculation. Default true
+**useEffectiveDistance** - *optional* > Whether to use yEff instead of yOrtho for yPlus calculation.
+> Default: *true*\
 > Possible values: {*true*, *false*}
 
-**uTauType** - *optional* > Method to calculate friction velocity. Default freeStreamCell
+**uTauType** - *optional* > Method to calculate friction velocity.
+> Default: *freeStreamCell*\
 > Possible values: {*freeStreamCell*, *boundaryCell*, *effectiveDistance*, *cellDistance*, *coeffDistance*, *interpPoint*}
 
-**uTauCoeff** - *optional* > Coefficient used in calculation of friction velocity. Method specific. Default 1.0
+**uTauCoeff** - *optional* > Coefficient used in calculation of friction velocity. Method specific.
+> Default: *1.0*
 
 ## HFDIBRAS in turbulenceProperties
 
@@ -142,8 +160,8 @@ HFDIBRAS
 // ************************************************************************* //
 ```
 
-**HFDIBRASModel** - *required* > Turbuluence model used
-> Possible values: {HFDIBKOmega,HFDIBKOmegaSST, HFDIBKEpsilon, HFDIBRealizableKE}
+**HFDIBRASModel** - *required* > Turbuluence model used.
+> Possible values: {*HFDIBKOmega*, *HFDIBKOmegaSST*, *HFDIBKEpsilon*, *HFDIBRealizableKE*}
 
 **disGSurfaceType** - *required* > Type of surface field used for omega/epsilon and G
 > Possible values: {*setValue*, *switched*, *lambdaBased*}
@@ -155,8 +173,8 @@ HFDIBRAS
 
 **kBoundaryValue** - *required* > For kSurfaceType. Value defining the surface field based on the surface type
 
-
-**useKSource** - *optional* > Whether to use immersed boundary induced source term for k or matrix manipulation. Default true
+**useKSource** - *optional* > Whether to use immersed boundary induced source term for k or matrix manipulation.
+> Default: *true*\
 > Possible values: {*true*, *false*}
 
 ## HFDIBSchemes in fvSchemes
@@ -224,11 +242,11 @@ HFDIBSchemes
 // ************************************************************************* //
 ```
 
-**grad(lambda)** - required > Gradient discretization scheme for the gradient of lambda.
+**grad(lambda)** - *required* > Gradient discretization scheme for the gradient of lambda.
 > Possible values: native OpenFOAM gradient schemes
 
-**div(((lambda\*(1|A(U)))\*f))** - required > Divergence scheme for the lambda term.
-> Possible values: native OpenFOAM divergence schemes. Gauss linear is highly recommended.
+**div(((lambda\*(1|A(U)))\*f))** - *required* > Divergence scheme for the lambda term.
+> Possible values: native OpenFOAM divergence schemes - Gauss linear is highly recommended
 
 **outerSchemes** - *required* > Interpolation schemes for reconstruction of the surface value at the immersed boundary. Separate entry for each field consisting of two tokens
 > **U** - *required* > Scheme for velocity
@@ -303,10 +321,12 @@ SIMPLE
 
 > **boundaryValue** - *required* > For surfaceType. Value defining the surface field based on the surface type
 
-> **useNormSurface** - *optional* > Whether to correct surface field based on the surface normal. Default false.
+> **useNormSurface** - *optional* > Whether to correct surface field based on the surface normal.
+>> Default: *false*\
 >> Possible values: {*true*, *false*}
 
-> **normalCorrectionLimit** - *optional* > Limiting value of lambda field for the correction of surface field by the surface normal. Default 0.5
+> **normalCorrectionLimit** - *optional* > Limiting value of lambda field for the correction of surface field by the surface normal.
+>> Default: *0.5*
 
 **T** - *required if present* > Subdict used by scalarHFDIBTransportFoam
 > **surfaceType** - *required* > Type of surface field used for scalar T
@@ -370,7 +390,7 @@ forceCoeffs
 // ************************************************************************* //
 ```
 
-**rhoInf:** - *required* > Freestream fluid desity.
+**rhoInf** - *required* > Freestream fluid desity.
 
 **magUInf** - *required* > Freestream velocity magnitude.
 
