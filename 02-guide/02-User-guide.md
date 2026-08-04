@@ -1,4 +1,4 @@
-Here, the individual solver options are introduced and described. Below is the reference index for all custom dictionaries, subdictionaries, and boundary conditions introduced by this library.
+Here, the individual solver options are introduced and described. Below is the reference index for all custom dictionaries, subdictionaries, and utilities introduced by this library.
 
 | Dictionary | Location | Description | Link |
 | :--------- | :------- | :---------- | :--- |
@@ -7,8 +7,8 @@ Here, the individual solver options are introduced and described. Below is the r
 | HFDIBSchemes subdictionary | `system/fvSchemes` | Configures the discretization schemes used. | [View](#HFDIBSchemes-in-fvSchemes) |
 | HFDIB subsubdictionary | `system/fvSolution` | Configures the SIMPLE algorithm used by the solver.  | [View](#HFDIB-in-SIMPLE-in-fvSolution) |
 
-| Function | Description | Link |
-| :------- | :---------- | :--- |
+| Utility | Description | Link |
+| :------ | :---------- | :--- |
 | calculateWallShearStress | Calculates the wall shear stress exerted on the immersed boundary. | [View](#calculateWallShearStress) |
 | calculateForceCoeffsLaminar | Calculates the aerodynamic force coefficients acting on the immersed boundary for laminar flow. | [View](#calculateForceCoeffs)  |
 | calculateForceCoeffs | Calculates the aerodynamic force coefficients acting on the immersed boundary for turbulent flow. | [View](#calculateForceCoeffs)  |
