@@ -3,7 +3,6 @@ Here, we showcase the features of the library on select tutorial cases included 
 | Tutorial | Location | Description | Link |
 | :------- | :------- | :---------- | :--- |
 | Backward-facing step | tutorials/backwardFacingStep | 2D verification case, lambda field generation, turbulence models, wall shear stress | [View](#2D-flow-over-a-backward-facing-step) |
-| Ahmed body? | tutorials/ahmedBody? | 3D aerodynamics, parallel decomposition, turbulence models, force coefficients | [View](#some-3D-and-parallelization-example) |
 
 ## 2D flow over a backward-facing step
 ### Case description
