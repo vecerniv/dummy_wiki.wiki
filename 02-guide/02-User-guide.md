@@ -53,7 +53,7 @@ wallFunctions
 
 **surfaceThreshold** - *required* > Cutoff value for determining body presence in a cell (based on lambda fraction).
 
-**interfaceSpan** - *required* > For signed distance based reconstruction of interface. Best results with 1.0.
+**interfaceSpan** - *required* > Used for signed distance based reconstruction of the interface. Best results with 1.0.
 
 **sdBasedLambda** - *optional* > Whether to calculate lambda based on the signed distance from an STL body surface.
 > Default: *false*\
@@ -78,9 +78,6 @@ wallFunctions
 > Possible values: {*true*, *false*}
 
 **correctIntPoints** - *optional* > ???
-> Default: *false*\
-> Possible values: {*true*, *false*}
-
 > Default: *false*\
 > Possible values: {*true*, *false*}
 
@@ -142,18 +139,18 @@ wallFunctions
 **uTauCoeff** - *optional* > Coefficient used in calculation of friction velocity. Method specific.
 > Default: *1.0*
 
-**wallfunctions** - *required if not laminar* > subdict with specified wall functions.
+**wallFunctions** - *required if not laminar* > subdict with specified wall functions.
 > **nut** - *required* > wall function for nut.
->> Possible values: {*nutkwallfunction*}
+>> Possible values: {*nutkWallFunction*}
 
 > **k** - *required* > wall function for k.
->> Possible values: {*klowrewallfunction*}
+>> Possible values: {*kLowReWallFunction*}
 
 > **omega** - *required* > wall function for omega.
->> Possible values: {*omegawallfunction*}
+>> Possible values: {*omegaWallFunction*}
 
 > **epsilon** - *required* > wall function for epsilon.
->> Possible values: {*epsilonwallfunction*}
+>> Possible values: {*epsilonWallFunction*}
 
 ## HFDIBRAS in turbulenceProperties
 
@@ -191,7 +188,7 @@ HFDIBRAS
 // ************************************************************************* //
 ```
 
-**HFDIBRASModel** - *required* > Turbuluence model used.
+**HFDIBRASModel** - *required if HFDIBRAS* > Turbulence model used.
 > Possible values: {*HFDIBKOmega*, *HFDIBKOmegaSST*, *HFDIBKEpsilon*, *HFDIBRealizableKE*}
 
 **disGSurfaceType** - *required* > Type of surface field used for omega/epsilon and G.
@@ -279,7 +276,7 @@ HFDIBSchemes
 **div(((lambda\*(1|A(U)))\*f))** - *required* > Divergence scheme for the lambda term.
 > Possible values: native OpenFOAM divergence schemes - Gauss linear is highly recommended
 
-**outerSchemes** - *required* > Interpolation schemes for reconstruction of the surface value at the immersed boundary. Separate entry for each field consisting of two tokens.
+**outerSchemes** - *required* > Interpolation schemes for reconstruction of the surface value at the immersed boundary. Each field has a separate entry consisting of two tokens.
 > **U** - *required* > Scheme for velocity.
 >> Possible first tokens: {*outer*, *lambdaBased*, *switched*, *outerInner*, *inner*}\
 >> Possible second tokens: {*constant*, *linear*, *quadratic*, *logarithmic*, *fixedGradient*, *zeroGradient*}. Two for *switched* and *outerInner*
@@ -421,7 +418,7 @@ forceCoeffs
 // ************************************************************************* //
 ```
 
-**rhoInf** - *required* > Freestream fluid desity.
+**rhoInf** - *required* > Freestream fluid density.
 
 **magUInf** - *required* > Freestream velocity magnitude.
 

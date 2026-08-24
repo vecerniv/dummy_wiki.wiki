@@ -13,10 +13,6 @@ to summarize: need to update options in tutorials or options in user guide
 -- calculateForceCoeffs:
 	- add option descriptions to user guide
 
--- introduce the custom boundary condition and the need to set it up
-
-
-
 TUTORIALS
 
 -- nail down the structure

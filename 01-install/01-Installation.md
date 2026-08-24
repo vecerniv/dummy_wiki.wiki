@@ -1,4 +1,4 @@
-To install the OpenHFDIB-RANS library, you need to meet the prequisites. Then, the installation consists of two simple steps: cloning and compiling the library.
+To install the OpenHFDIB-RANS library, you need to meet the prerequisites. Then, the installation consists of two steps: cloning and compiling the library.
 
 ## Prerequisites
 * OpenFOAM 8 built or installed according to the OpenFOAM Foundation [instructions](https://openfoam.org/download/8-source/)
