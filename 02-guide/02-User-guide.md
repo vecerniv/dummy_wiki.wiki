@@ -20,7 +20,7 @@ Here, the individual solver options are introduced and described. Below is the r
   =========                 |
   \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
    \\    /   O peration     | Website:  https://openfoam.org
-    \\  /    A nd           | Version:  6
+    \\  /    A nd           | Version:  8
      \\/     M anipulation  |
 \*---------------------------------------------------------------------------*/
 FoamFile
@@ -34,18 +34,18 @@ FoamFile
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
 surfaceThreshold    1e-4;
+interfaceSpan       1.0;
 sdBasedLambda       false;
 stlName             cylinder;
-interfaceSpan       1.0;
 saveIntInfo         false;
 surfAreaType        cutEdges;
 
 wallFunctions
 {
-	nut		nutkWallFunction;
-	k		kLowReWallFunction;
-	omega	omegaWallFunction;
-	epsilon	epsilonWallFunction;
+	nut		        nutkWallFunction;
+	k		        kLowReWallFunction;
+	omega	        omegaWallFunction;
+	epsilon	        epsilonWallFunction;
 }
 
 // ************************************************************************* //
@@ -55,22 +55,19 @@ wallFunctions
 
 **interfaceSpan** - *required* > For signed distance based reconstruction of interface. Best results with 1.0.
 
-**wallFunctions** - *required if not laminar* > Subdict with specified wall functions.
-> **nut** - *required* > Wall function for nut.
->> Possible values: {*nutkWallFunction*}
+**sdBasedLambda** - *optional* > Whether to calculate lambda based on the signed distance from an STL body surface.
+> Default: *false*\
+> Possible values: {*true*, *false*}
 
-> **k** - *required* > Wall function for k.
->> Possible values: {*kLowReWallFunction*}
+**stlName** - *required if sdBasedLambda* > Name (without the extension) of an STL file to read surface normals from.
 
-> **omega** - *required* > Wall function for omega.
->> Possible values: {*omegaWallFunction*}
+**generateLambda** - *optional* > Whether to generate the lambda field based on an STL file.
+> Default: *false*\
+> Possible values: {*true*, *false*}
 
-> **epsilon** - *required* > Wall function for epsilon.
->> Possible values: {*epsilonWallFunction*}
-
-**stlName** - *optional* > Name of an STL file to read surface normals from.
-
-**surfAreaType** - *required if stlName* > ???????
+**cutCellType** - *optional* > ???
+> Default: *cutCell*\
+> Possible values: {*cutCell*, *cutEdges*}
 
 **boundarySearch** - *optional* > Boundary cells found as face or vertex neighbors.
 > Default: *face*\
@@ -80,7 +77,10 @@ wallFunctions
 > Default: *false*\
 > Possible values: {*true*, *false*}
 
-**excludeWalls** - *optional* > Whether to exclude cells adjacent to walls from boundary cells.
+**correctIntPoints** - *optional* > ???
+> Default: *false*\
+> Possible values: {*true*, *false*}
+
 > Default: *false*\
 > Possible values: {*true*, *false*}
 
@@ -95,7 +95,14 @@ wallFunctions
 > Default: *false*\
 > Possible values: {*true*, *false*}
 
+**totalYOrthoAverage** - *optional* > ???
+> Default: *false*\
+> Possible values: {*true*, *false*}
+
 **nAveragingYOrtho** - *optional* > For averageYOrtho. The number of averaging cycles.
+> Default: *1*
+
+**averagingCoeff** - *optional* > ???
 > Default: *1.0*
 
 **averageVolume** - *optional* > Whether to use average volume in reconstruction of distance from lambda field.
@@ -106,6 +113,10 @@ wallFunctions
 > Default: *false*\
 > Possible values: {*true*, *false*}
 
+**scaleG** - *optional* > ???
+> Default: *true*\
+> Possible values: {*true*, *false*}
+
 **scaleDisG** - *optional* > Whether to scale value of omega/epsilon and G in boundary cells.
 > Default: *false*\
 > Possible values: {*true*, *false*}
@@ -113,8 +124,15 @@ wallFunctions
 **scaleCoeff** - *optional* > For scaleDisG. Value of the scaling coefficient.
 > Default: *1.0*
 
-**useEffectiveDistance** - *optional* > Whether to use yEff instead of yOrtho for yPlus calculation.
+**scaleCoeffG** - *optional* > ???
+> Default: *scaleCoeff*
+
+**useEffectiveDist** - *optional* > Whether to use yEff instead of yOrtho for yPlus calculation.
 > Default: *true*\
+> Possible values: {*true*, *false*}
+
+**assignNut** - *optional* > ???
+> Default: *false*\
 > Possible values: {*true*, *false*}
 
 **uTauType** - *optional* > Method to calculate friction velocity.
@@ -123,6 +141,19 @@ wallFunctions
 
 **uTauCoeff** - *optional* > Coefficient used in calculation of friction velocity. Method specific.
 > Default: *1.0*
+
+**wallfunctions** - *required if not laminar* > subdict with specified wall functions.
+> **nut** - *required* > wall function for nut.
+>> Possible values: {*nutkwallfunction*}
+
+> **k** - *required* > wall function for k.
+>> Possible values: {*klowrewallfunction*}
+
+> **omega** - *required* > wall function for omega.
+>> Possible values: {*omegawallfunction*}
+
+> **epsilon** - *required* > wall function for epsilon.
+>> Possible values: {*epsilonwallfunction*}
 
 ## HFDIBRAS in turbulenceProperties
 
@@ -360,7 +391,7 @@ Here is an example:
   =========                 |
   \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
    \\    /   O peration     | Website:  https://openfoam.org
-    \\  /    A nd           | Version:  6
+    \\  /    A nd           | Version:  8
      \\/     M anipulation  |
 \*---------------------------------------------------------------------------*/
 FoamFile
@@ -381,7 +412,7 @@ FoamFile
 forceCoeffs
 {
     rhoInf      1000.0;
-    magUInf     13.187;
+    magUInf     10.0;
     dragDir     (1 0 0);
     liftDir     (0 1 0);
     ARef        0.004;
