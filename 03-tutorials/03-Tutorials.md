@@ -14,7 +14,7 @@ This tutorial introduces the case setup for a 2D separated flow over a backward-
 For detailed domain settings see `system/blockMeshDict`. For boundary conditions of every field see the `0.org/` folder and files therein.
 
 ### Prerequisites
-To run this tutorial case, you need to have the OpenHFDIBRANS library installed and sourced. Verify thsi with:
+To run this tutorial case, you need to have the OpenHFDIBRANS library installed and sourced. Verify this with:
 ```bash
 source path/to/OpenFOAM-8/etc/bashrc
 echo "$WM_PROJECT $WM_PROJECT_VERSION"
@@ -83,10 +83,4 @@ runApplication $application
 runApplication calculateWallShearStress
 ```
 
-### Post-processing
-To inspect the generated lambda field, open ParaView using:
-```bash
-paraFoam
-```
-Select the lambda field and apply. You will see the following:
-![Backward-facing step lambda visualization](03-tutorials/bfs_lambda.png)
+Once the simulation finishes, the resulting fields, along with the `tauw` field produced by `calculateWallShearStress`, are written to the latest time directory. Open the case in ParaView to further inspect the results.
